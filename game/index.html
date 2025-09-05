@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow Runner - Epic Platformer Adventure</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-container">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+        </div>
+        <div class="loading-text">
+          <h3 class="loading-title">Shadow Runner</h3>
+          <p class="loading-subtitle" id="loading-subtitle"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="start-screen">
+      <div class="game-header">
+        <h1 class="main-title">
+          <span class="title-icon">🏃‍♂️</span>
+          Shadow Runner
+        </h1>
+        <p class="game-subtitle">Epic Platformer Adventure</p>
+      </div>
+      
+      <div class="instructions-container">
+        <div class="instruction-card">
+          <div class="instruction-icon">🎯</div>
+          <p class="instruction-text">Navigate to the golden checkpoints</p>
+        </div>
+        <div class="instruction-card">
+          <div class="instruction-icon">⌨️</div>
+          <p class="instruction-text">Use arrow keys to move around</p>
+        </div>
+        <div class="instruction-card">
+          <div class="instruction-icon">🚀</div>
+          <p class="instruction-text">Press spacebar to jump</p>
+        </div>
+      </div>
+
+      <div class="btn-container">
+        <button class="start-btn" id="start-btn">
+          <span class="btn-text">Start Adventure</span>
+          <span class="btn-icon">⚡</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Game UI -->
+    <div class="game-ui" id="game-ui" style="display: none;">
+      <div class="ui-top">
+        <div class="score-container">
+          <span class="ui-label">Score</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="checkpoint-container">
+          <span class="ui-label">Checkpoints</span>
+          <span class="checkpoint-value" id="checkpoints">0/3</span>
+        </div>
+      </div>
+      <div class="ui-bottom">
+        <div class="controls-hint">
+          <span class="control-key">←</span>
+          <span class="control-key">→</span>
+          <span class="control-key">Space</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkpoint Screen -->
+    <div class="checkpoint-screen" id="checkpoint-screen">
+      <div class="checkpoint-content">
+        <div class="checkpoint-icon">🏆</div>
+        <h2 class="checkpoint-title">Checkpoint Reached!</h2>
+        <p class="checkpoint-message" id="checkpoint-message">You reached a checkpoint!</p>
+        <div class="checkpoint-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-text">0/3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="victory-screen" id="victory-screen" style="display: none;">
+      <div class="victory-content">
+        <div class="victory-icon">🎉</div>
+        <h2 class="victory-title">Victory!</h2>
+        <p class="victory-message">You completed the adventure!</p>
+        <div class="final-stats">
+          <div class="stat-item">
+            <span class="stat-label">Final Score</span>
+            <span class="stat-value" id="final-score">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Checkpoints</span>
+            <span class="stat-value" id="final-checkpoints">3/3</span>
+          </div>
+        </div>
+        <button class="restart-btn" id="restart-btn">
+          <span class="btn-text">Play Again</span>
+          <span class="btn-icon">🔄</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="game-over-screen" id="game-over-screen" style="display: none;">
+      <div class="game-over-content">
+        <div class="game-over-icon">💀</div>
+        <h2 class="game-over-title">Game Over!</h2>
+        <p class="game-over-message">You were defeated by an enemy!</p>
+        <div class="final-stats">
+          <div class="stat-item">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="game-over-score">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Checkpoints</span>
+            <span class="stat-value" id="game-over-checkpoints">0/3</span>
+          </div>
+        </div>
+        <button class="restart-btn" id="game-over-restart-btn">
+          <span class="btn-text">Try Again</span>
+          <span class="btn-icon">⚔️</span>
+        </button>
+      </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
